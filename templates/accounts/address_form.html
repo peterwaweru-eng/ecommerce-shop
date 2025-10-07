@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} - Destiny Store{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="mb-6">
+        <h1 class="text-2xl font-semibold">{{ title }}</h1>
+        <a href="{% url 'accounts:address_list' %}" class="text-blue-600 hover:text-blue-700 text-sm">
+            ← Back to Addresses
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="mb-4 p-4 rounded-md {% if message.tags == 'error' %}bg-red-50 text-red-700 border border-red-200{% elif message.tags == 'success' %}bg-green-50 text-green-700 border border-green-200{% else %}bg-blue-50 text-blue-700 border border-blue-200{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="bg-white border rounded-lg shadow-sm p-6">
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="{{ form.address_type.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                        Address Type
+                    </label>
+                    {{ form.address_type }}
+                    {% if form.address_type.errors %}
+                        <div class="text-red-600 text-sm mt-1">{{ form.address_type.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="flex items-center mt-6">
+                    {{ form.is_default }}
+                    <label for="{{ form.is_default.id_for_label }}" class="ml-2 text-sm text-gray-700">
+                        Set as default {{ form.address_type.value|default:"shipping" }} address
+                    </label>
+                </div>
+            </div>
+
+            <div>
+                <label for="{{ form.recipient_name.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                    Recipient Name
+                </label>
+                {{ form.recipient_name }}
+                {% if form.recipient_name.errors %}
+                    <div class="text-red-600 text-sm mt-1">{{ form.recipient_name.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div>
+                <label for="{{ form.phone_number.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                    Phone Number
+                </label>
+                {{ form.phone_number }}
+                {% if form.phone_number.errors %}
+                    <div class="text-red-600 text-sm mt-1">{{ form.phone_number.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div>
+                <label for="{{ form.address_line1.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                    Address Line 1
+                </label>
+                {{ form.address_line1 }}
+                {% if form.address_line1.errors %}
+                    <div class="text-red-600 text-sm mt-1">{{ form.address_line1.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div>
+                <label for="{{ form.address_line2.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                    Address Line 2 (Optional)
+                </label>
+                {{ form.address_line2 }}
+                {% if form.address_line2.errors %}
+                    <div class="text-red-600 text-sm mt-1">{{ form.address_line2.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label for="{{ form.city.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                        City
+                    </label>
+                    {{ form.city }}
+                    {% if form.city.errors %}
+                        <div class="text-red-600 text-sm mt-1">{{ form.city.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div>
+                    <label for="{{ form.state.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                        State/Province
+                    </label>
+                    {{ form.state }}
+                    {% if form.state.errors %}
+                        <div class="text-red-600 text-sm mt-1">{{ form.state.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div>
+                    <label for="{{ form.postal_code.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                        Postal Code
+                    </label>
+                    {{ form.postal_code }}
+                    {% if form.postal_code.errors %}
+                        <div class="text-red-600 text-sm mt-1">{{ form.postal_code.errors.0 }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div>
+                <label for="{{ form.country.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                    Country
+                </label>
+                {{ form.country }}
+                {% if form.country.errors %}
+                    <div class="text-red-600 text-sm mt-1">{{ form.country.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="flex justify-end space-x-4 pt-4">
+                <a href="{% url 'accounts:address_list' %}" class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">
+                    Cancel
+                </a>
+                <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                    {% if address %}Update Address{% else %}Add Address{% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

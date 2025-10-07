@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block title %}My Addresses - Destiny Store{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-semibold">My Addresses</h1>
+        <a href="{% url 'accounts:address_create' %}" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+            Add New Address
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="mb-4 p-4 rounded-md {% if message.tags == 'error' %}bg-red-50 text-red-700 border border-red-200{% elif message.tags == 'success' %}bg-green-50 text-green-700 border border-green-200{% else %}bg-blue-50 text-blue-700 border border-blue-200{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if addresses %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {% for address in addresses %}
+                <div class="bg-white border rounded-lg shadow-sm p-6 {% if address.is_default %}border-blue-200 bg-blue-50{% endif %}">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-semibold text-lg">{{ address.recipient_name }}</h3>
+                            <div class="flex items-center space-x-2 mt-1">
+                                <span class="text-sm text-gray-500 capitalize">{{ address.address_type }}</span>
+                                {% if address.is_default %}
+                                    <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Default</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            {% if not address.is_default %}
+                                <button onclick="setDefaultAddress({{ address.id }})" class="text-blue-600 hover:text-blue-700 text-sm">
+                                    Set Default
+                                </button>
+                            {% endif %}
+                            <a href="{% url 'accounts:address_edit' address.id %}" class="text-gray-600 hover:text-gray-700 text-sm">
+                                Edit
+                            </a>
+                            <a href="{% url 'accounts:address_delete' address.id %}" class="text-red-600 hover:text-red-700 text-sm">
+                                Delete
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2 text-sm text-gray-600">
+                        <p>{{ address.address_line1 }}</p>
+                        {% if address.address_line2 %}
+                            <p>{{ address.address_line2 }}</p>
+                        {% endif %}
+                        <p>{{ address.city }}, {{ address.state }} {{ address.postal_code }}</p>
+                        <p>{{ address.country }}</p>
+                        <p class="pt-2 border-t">
+                            <span class="font-medium">Phone:</span> {{ address.phone_number }}
+                        </p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="bg-white border rounded-lg shadow-sm p-12 text-center">
+            <div class="text-gray-400 mb-4">
+                <svg class="mx-auto h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+            </div>
+            <h3 class="text-lg font-medium text-gray-900 mb-2">No addresses yet</h3>
+            <p class="text-gray-500 mb-6">Add your first address to make checkout easier.</p>
+            <a href="{% url 'accounts:address_create' %}" class="bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700">
+                Add Your First Address
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+async function setDefaultAddress(addressId) {
+    try {
+        const response = await fetch(`/accounts/addresses/${addressId}/set-default/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+            },
+        });
+        
+        if (response.ok) {
+            window.location.reload();
+        } else {
+            alert('Failed to set default address');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('An error occurred');
+    }
+}
+</script>
+{% endblock %}

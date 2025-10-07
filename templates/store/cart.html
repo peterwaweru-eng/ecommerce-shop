@@ -1,0 +1,299 @@
+{% extends 'base.html' %}
+{% block title %}Your Cart - Destiny Store{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<div class="bg-gradient-to-r from-green-600 to-blue-600 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h1 class="text-3xl font-bold text-white sm:text-4xl">
+                Your Shopping Cart
+            </h1>
+            <p class="mt-4 text-lg text-green-100">
+                Review your items and proceed to checkout
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Cart Section -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div id="cartRoot" class="bg-white rounded-xl shadow-lg overflow-hidden">
+        <!-- Cart Header -->
+        <div class="bg-gray-50 px-6 py-4 border-b border-gray-200">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01" />
+                    </svg>
+                    <h2 class="text-lg font-semibold text-gray-900">Shopping Cart</h2>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-sm text-gray-500">Cart ID: <span id="cartIdLabel" class="font-mono">—</span></div>
+                    <button id="clearBtn" class="text-red-600 hover:text-red-700 text-sm font-medium hover:underline transition-colors">
+                        Clear Cart
+                    </button>
+                </div>
+            </div>
+            <!-- Authentication Notice -->
+            <div class="mt-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                <div class="flex items-start">
+                    <svg class="h-5 w-5 text-blue-600 mt-0.5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <div class="text-sm text-blue-800">
+                        <strong>Guest Shopping:</strong> You can browse and add items to your cart without logging in. 
+                        <a href="/accounts/login/" class="font-medium underline hover:text-blue-600">Log in</a> or 
+                        <a href="/accounts/register/" class="font-medium underline hover:text-blue-600">register</a> 
+                        when you're ready to checkout.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Items -->
+        <div id="cartItems" class="divide-y divide-gray-200">
+            <!-- Items will be populated by JavaScript -->
+        </div>
+
+        <!-- Empty Cart State -->
+        <div id="emptyCart" class="hidden py-12 text-center">
+            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01" />
+            </svg>
+            <h3 class="mt-2 text-sm font-medium text-gray-900">Your cart is empty</h3>
+            <p class="mt-1 text-sm text-gray-500">Start shopping to add items to your cart.</p>
+            <div class="mt-6">
+                <a href="/products/" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                    Continue Shopping
+                </a>
+            </div>
+	</div>
+
+        <!-- Cart Summary -->
+        <div id="cartSummary" class="bg-gray-50 px-6 py-4 border-t border-gray-200">
+            <div class="flex items-center justify-between">
+		<div>
+			<div class="text-sm text-gray-500">Subtotal</div>
+                    <div id="subtotal" class="text-2xl font-bold text-gray-900">—</div>
+                </div>
+                <div class="flex flex-col items-end space-y-2">
+                    <div class="flex items-center space-x-4">
+                        <a href="/products/" class="bg-gray-600 text-white px-6 py-3 rounded-lg hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors font-medium">
+                            Continue Shopping
+                        </a>
+                        <button id="checkoutBtn" class="bg-green-600 text-white px-8 py-3 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-colors font-medium">
+                            Proceed to Checkout
+                        </button>
+                    </div>
+                    <div class="text-xs text-gray-500">
+                        <svg class="inline h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Login required for checkout
+                    </div>
+                </div>
+            </div>
+		</div>
+	</div>
+</div>
+
+<script>
+const api = {
+	async ensureCart() {
+		let id = localStorage.getItem('cartId');
+		if (!id) {
+            const res = await fetch('/api/carts/', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({owner_name: 'Anonymous User'})
+            });
+			const data = await res.json();
+            id = data.id;
+            localStorage.setItem('cartId', id);
+            
+            // Store cart ID in session for anonymous users
+            await fetch('/api/carts/store_cart_session/', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({cart_id: id})
+            });
+		}
+		return id;
+	},
+    async getCart(id) {
+		const res = await fetch(`/api/carts/${id}/`);
+        if (!res.ok) {
+            // Try the anonymous cart endpoint as fallback
+            const anonymousRes = await fetch(`/api/carts/get_anonymous_cart/?cart_id=${id}`);
+            if (anonymousRes.ok) {
+                return anonymousRes.json();
+            }
+            throw new Error('Failed to fetch cart');
+        }
+		return res.json();
+	},
+    async setItem(id, product, quantity) {
+        const res = await fetch(`/api/carts/${id}/set_item/`, {
+            method: 'POST', 
+            headers: {'Content-Type': 'application/json'}, 
+            body: JSON.stringify({product, quantity})
+        });
+		return res.json();
+	},
+    async removeItem(id, product) {
+        const res = await fetch(`/api/carts/${id}/remove_item/`, {
+            method: 'POST', 
+            headers: {'Content-Type': 'application/json'}, 
+            body: JSON.stringify({product})
+        });
+		return res.json();
+	},
+    async checkout(id) {
+        const res = await fetch(`/api/carts/${id}/checkout/`, {method: 'POST'});
+        if (!res.ok) {
+            const errorData = await res.json();
+            throw new Error(errorData.detail || 'Checkout failed');
+        }
+		return res.json();
+	}
+};
+
+function formatCurrency(amount) {
+    return new Intl.NumberFormat('en-KE', {
+        style: 'currency', 
+        currency: 'KES',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+    }).format(amount);
+}
+
+async function render() {
+	const id = await api.ensureCart();
+	document.getElementById('cartIdLabel').textContent = id;
+	const cart = await api.getCart(id);
+	const root = document.getElementById('cartItems');
+    const emptyCart = document.getElementById('emptyCart');
+    const cartSummary = document.getElementById('cartSummary');
+    
+	root.innerHTML = '';
+	let total = 0;
+    
+    if (!cart.items || cart.items.length === 0) {
+        emptyCart.classList.remove('hidden');
+        cartSummary.classList.add('hidden');
+        return;
+    }
+    
+    emptyCart.classList.add('hidden');
+    cartSummary.classList.remove('hidden');
+    
+    cart.items.forEach(item => {
+		total += Number(item.line_total);
+		const row = document.createElement('div');
+        row.className = 'p-6 flex items-center space-x-4';
+		row.innerHTML = `
+            <div class="flex-shrink-0 w-20 h-20 bg-gray-100 rounded-lg overflow-hidden">
+                ${item.product_detail && item.product_detail.images && item.product_detail.images[0] ? 
+                    `<img src="${item.product_detail.images[0].image}" alt="${item.product_detail.name}" class="object-cover w-full h-full">` : 
+                    '<div class="flex items-center justify-center h-full"><svg class="h-8 w-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg></div>'
+                }
+            </div>
+            <div class="flex-1 min-w-0">
+                <div class="text-lg font-medium text-gray-900">${item.product_detail ? item.product_detail.name : 'Product'}</div>
+                <div class="text-sm text-gray-500">Unit Price: ${formatCurrency(item.unit_price)}</div>
+                ${item.product_detail && item.product_detail.category ? 
+                    `<div class="text-xs text-gray-400">${item.product_detail.category.name}</div>` : ''
+                }
+			</div>
+            <div class="flex items-center space-x-2">
+                <button class="w-8 h-8 flex items-center justify-center border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-green-500" data-dec="${item.product}">
+                    <svg class="h-4 w-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
+                    </svg>
+                </button>
+                <input type="number" min="0" value="${item.quantity}" 
+                       class="w-16 text-center border border-gray-300 rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500" 
+                       data-qty="${item.product}">
+                <button class="w-8 h-8 flex items-center justify-center border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-green-500" data-inc="${item.product}">
+                    <svg class="h-4 w-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                    </svg>
+                </button>
+			</div>
+            <div class="text-right">
+                <div class="text-lg font-semibold text-gray-900">${formatCurrency(item.line_total)}</div>
+                <div class="text-sm text-gray-500">${item.quantity} × ${formatCurrency(item.unit_price)}</div>
+			</div>
+            <button class="text-red-600 hover:text-red-700 p-2 rounded-md hover:bg-red-50 transition-colors" data-remove="${item.product}" title="Remove item">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+            </button>
+		`;
+		root.appendChild(row);
+	});
+    
+    document.getElementById('subtotal').textContent = formatCurrency(total);
+
+    // Event listeners
+    root.querySelectorAll('[data-inc]').forEach(btn => btn.addEventListener('click', async (e) => {
+		const pid = Number(e.currentTarget.getAttribute('data-inc'));
+		const input = root.querySelector(`[data-qty="${pid}"]`);
+		input.value = Number(input.value) + 1;
+		await api.setItem(localStorage.getItem('cartId'), pid, Number(input.value));
+		render();
+	}));
+    
+    root.querySelectorAll('[data-dec]').forEach(btn => btn.addEventListener('click', async (e) => {
+		const pid = Number(e.currentTarget.getAttribute('data-dec'));
+		const input = root.querySelector(`[data-qty="${pid}"]`);
+		input.value = Math.max(0, Number(input.value) - 1);
+		await api.setItem(localStorage.getItem('cartId'), pid, Number(input.value));
+		render();
+	}));
+    
+    root.querySelectorAll('[data-remove]').forEach(btn => btn.addEventListener('click', async (e) => {
+		const pid = Number(e.currentTarget.getAttribute('data-remove'));
+		await api.removeItem(localStorage.getItem('cartId'), pid);
+		render();
+	}));
+    
+    root.querySelectorAll('[data-qty]').forEach(inp => inp.addEventListener('change', async (e) => {
+		const pid = Number(e.currentTarget.getAttribute('data-qty'));
+		await api.setItem(localStorage.getItem('cartId'), pid, Number(e.currentTarget.value));
+		render();
+	}));
+}
+
+document.getElementById('checkoutBtn').addEventListener('click', async () => {
+	const id = await api.ensureCart();
+    try {
+	const order = await api.checkout(id);
+	localStorage.removeItem('cartId');
+	window.location.href = `/checkout/success/?order=${order.id}`;
+    } catch (error) {
+        if (error.message && error.message.includes('Authentication required')) {
+            // Redirect to login page with return URL
+            const currentUrl = window.location.pathname + window.location.search;
+            window.location.href = `/accounts/login/?next=${encodeURIComponent(currentUrl)}`;
+        } else {
+            alert('Checkout failed. Please try again.');
+        }
+    }
+});
+
+document.getElementById('clearBtn').addEventListener('click', async () => {
+    if (confirm('Are you sure you want to clear your cart?')) {
+	const id = await api.ensureCart();
+	const cart = await api.getCart(id);
+        await Promise.all((cart.items || []).map(i => api.setItem(id, i.product, 0)));
+	render();
+    }
+});
+
+// Initialize cart
+render();
+</script>
+
+{% endblock %}

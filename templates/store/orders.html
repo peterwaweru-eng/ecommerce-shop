@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Your Orders - Destiny Store{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-semibold mb-6">Your Orders</h1>
+<p class="text-gray-600">This is a placeholder orders page. After checkout we redirect with order id and you can fetch details via API.</p>
+<div id="orderBox" class="mt-4 bg-white border rounded p-4 hidden"></div>
+<script>
+(async function(){
+	const params = new URLSearchParams(location.search);
+	const orderId = params.get('order');
+	if (!orderId) return;
+	const res = await fetch(`/api/orders/${orderId}/`);
+	if (!res.ok) return;
+	const order = await res.json();
+	const box = document.getElementById('orderBox');
+	box.classList.remove('hidden');
+	box.innerHTML = `<div class="font-semibold mb-2">Order #${order.id}</div>
+		<div class="text-sm text-gray-500 mb-2">Status: ${order.status}</div>
+		<div class="divide-y">${(order.items||[]).map(i=>`<div class='py-2 flex justify-between'>
+			<span>${i.product_detail ? i.product_detail.name : 'Item' } × ${i.quantity}</span>
+			<span>${i.unit_price}</span>
+		</div>`).join('')}</div>`;
+})();
+</script>
+{% endblock %}

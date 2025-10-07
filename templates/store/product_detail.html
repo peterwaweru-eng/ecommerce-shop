@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} - Destiny Store{% endblock %}
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+	<div>
+		<div class="aspect-square bg-white border rounded flex items-center justify-center">
+			{% with img=product.images.first %}
+				{% if img %}
+					<img src="{{ img.image.url }}" alt="{{ img.alt_text|default:product.name }}" class="object-cover w-full h-full"/>
+				{% else %}
+					<span class="text-gray-400">No Image</span>
+				{% endif %}
+			{% endwith %}
+		</div>
+		<div class="mt-3 grid grid-cols-5 gap-2">
+			{% for img in product.images.all %}
+				<img src="{{ img.image.url }}" alt="{{ img.alt_text|default:product.name }}" class="h-20 w-full object-cover border rounded"/>
+			{% endfor %}
+		</div>
+	</div>
+	<div>
+		<h1 class="text-2xl font-semibold">{{ product.name }}</h1>
+		<p class="text-gray-600 mt-2">{{ product.description }}</p>
+		<div class="mt-4 text-xl">{{ product.price }}{% if product.unit %} / {{ product.unit }}{% endif %}</div>
+		<div class="mt-2 text-sm text-gray-500">Stock: {{ product.stock }}</div>
+		{% if user.is_authenticated %}
+			<form class="mt-6" onsubmit="event.preventDefault(); addToCart({{ product.id }});">
+				<label class="text-sm">Quantity</label>
+				<input id="qty" type="number" value="1" min="1" class="border rounded px-3 py-2 w-24 ml-2" />
+				<button class="ml-3 bg-blue-600 text-white px-4 py-2 rounded">Add to Cart</button>
+			</form>
+		{% else %}
+			<div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded">
+				<p class="text-yellow-800 text-sm">Please <a href="{% url 'accounts:login' %}" class="underline">login</a> to add items to your cart.</p>
+			</div>
+		{% endif %}
+		<script>
+		async function addToCart(productId) {
+			const qty = parseInt(document.getElementById('qty').value || '1', 10);
+			let cartId = localStorage.getItem('cartId');
+			if (!cartId) {
+				const create = await fetch('/api/carts/', {method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({owner_name: 'Web'})});
+				const cdata = await create.json();
+				cartId = cdata.id; localStorage.setItem('cartId', cartId);
+			}
+			await fetch(`/api/carts/${cartId}/add_item/`, {method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({product: productId, quantity: qty})});
+			alert('Added to cart');
+		}
+		</script>
+	</div>
+</div>
+{% endblock %}
